@@ -1,3 +1,4 @@
+//go:generate msgp
 package common
 
 import (
@@ -6,11 +7,11 @@ import (
 )
 
 type Data struct {
-	Str     string
-	Bool    bool
-	Int32   int32
-	Float64 float64
-	Time    time.Time
+	Str     string    `msg:"str"`
+	Bool    bool      `msg:"bool"`
+	Int32   int32     `msg:"int32"`
+	Float64 float64   `msg:"float64"`
+	Time    time.Time `msg:"time"`
 }
 
 func (d Data) EqualTo(ad Data) (err error) {

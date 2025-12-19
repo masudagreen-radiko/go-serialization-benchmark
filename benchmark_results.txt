@@ -1,0 +1,39 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/ymz-ncnk/go-serialization-benchmarks
+cpu: Apple M1 Pro
+BenchmarkSerializers/json-8         	  505342	      2382 ns/op	       150.0 B/size	     600 B/op	       9 allocs/op
+BenchmarkSerializers/msgpack-8      	 1387909	       838.3 ns/op	        94.00 B/size	     464 B/op	       7 allocs/op
+BenchmarkSerializers/msgpack_shamaton-8         	 2012868	       598.5 ns/op	        94.00 B/size	     384 B/op	       7 allocs/op
+BenchmarkSerializers/gob-8                      	   89725	     14002 ns/op	       159.0 B/size	    9494 B/op	     195 allocs/op
+BenchmarkSerializers/mus+raw-8                  	12354385	       108.3 ns/op	        58.00 B/size	     112 B/op	       2 allocs/op
+BenchmarkSerializers/mus+raw+reuse-8            	15911109	        76.85 ns/op	        58.00 B/size	      48 B/op	       1 allocs/op
+BenchmarkSerializers/mus+varint-8               	10584506	       134.5 ns/op	        58.00 B/size	     112 B/op	       2 allocs/op
+BenchmarkSerializers/mus+reuse+varint-8         	10899392	        94.62 ns/op	        58.00 B/size	      48 B/op	       1 allocs/op
+BenchmarkSerializers/mus+unsafe-8               	16291380	        80.98 ns/op	        58.00 B/size	      64 B/op	       1 allocs/op
+BenchmarkSerializers/mus+reuse+unsafe-8         	24101527	        51.16 ns/op	        58.00 B/size	       0 B/op	       0 allocs/op
+BenchmarkSerializers/mus+notunsafe-8            	13647742	       101.6 ns/op	        58.00 B/size	     112 B/op	       2 allocs/op
+BenchmarkSerializers/mus+notunsafe+reuse-8      	18126306	        69.17 ns/op	        58.00 B/size	      48 B/op	       1 allocs/op
+BenchmarkSerializers/benc+raw-8                 	13214487	        98.11 ns/op	        62.00 B/size	     112 B/op	       2 allocs/op
+BenchmarkSerializers/benc+raw+reuse-8           	16169536	        76.47 ns/op	        58.00 B/size	      48 B/op	       1 allocs/op
+BenchmarkSerializers/benc+raw+unsafestr-8       	16379559	        78.42 ns/op	        58.00 B/size	      64 B/op	       1 allocs/op
+BenchmarkSerializers/benc+raw+reuse+unsafestr-8 	20224009	        59.58 ns/op	        58.00 B/size	       0 B/op	       0 allocs/op
+BenchmarkSerializers/protobuf+raw-8             	 2653057	       450.1 ns/op	        69.00 B/size	     271 B/op	       4 allocs/op
+BenchmarkSerializers/protobuf+varint-8          	 2656126	       464.5 ns/op	        70.00 B/size	     271 B/op	       4 allocs/op
+BenchmarkSerializers/protobuf_mus+varint-8      	 5471558	       229.3 ns/op	        70.00 B/size	     127 B/op	       2 allocs/op
+BenchmarkSerializers/protobuf_mus+reuse+varint-8         	 6221841	       186.9 ns/op	        70.00 B/size	      48 B/op	       1 allocs/op
+BenchmarkSerializers/protobuf_mus+raw-8                  	 6233397	       201.4 ns/op	        69.00 B/size	     127 B/op	       2 allocs/op
+BenchmarkSerializers/protobuf_mus+raw+reuse-8            	 7748550	       160.3 ns/op	        69.00 B/size	      48 B/op	       1 allocs/op
+BenchmarkSerializers/protobuf_mus+unsafe-8               	 6510523	       179.5 ns/op	        69.00 B/size	      79 B/op	       1 allocs/op
+BenchmarkSerializers/protobuf_mus+reuse+unsafe-8         	 8372808	       146.1 ns/op	        69.00 B/size	       0 B/op	       0 allocs/op
+BenchmarkSerializers/protobuf_mus+native+reuse+unsafe-8  	 6324508	       187.4 ns/op	        69.00 B/size	     144 B/op	       2 allocs/op
+BenchmarkSerializers/vtprotobuf+raw-8                    	 6861928	       197.9 ns/op	        69.00 B/size	     271 B/op	       4 allocs/op
+BenchmarkSerializers/vtprotobuf+raw+reuse-8              	 7911222	       167.9 ns/op	        69.00 B/size	     192 B/op	       3 allocs/op
+BenchmarkSerializers/vtprotobuf+raw+unsafeunm-8          	 7609426	       174.6 ns/op	        69.00 B/size	     223 B/op	       3 allocs/op
+BenchmarkSerializers/vtprotobuf+raw+reuse+unsafeunm-8    	 8633258	       148.2 ns/op	        69.00 B/size	     144 B/op	       2 allocs/op
+BenchmarkSerializers/vtprotobuf+varint-8                 	 6583234	       200.9 ns/op	        70.00 B/size	     271 B/op	       4 allocs/op
+BenchmarkSerializers/vtprotobuf+reuse+varint-8           	 7317694	       173.7 ns/op	        70.00 B/size	     192 B/op	       3 allocs/op
+BenchmarkSerializers/bebop200sc+notunsafe-8              	12990538	        94.96 ns/op	        61.00 B/size	     112 B/op	       2 allocs/op
+BenchmarkSerializers/bebop200sc+notunsafe+reuse-8        	16999443	        74.28 ns/op	        61.00 B/size	      48 B/op	       1 allocs/op
+PASS
+ok  	github.com/ymz-ncnk/go-serialization-benchmarks	126.845s

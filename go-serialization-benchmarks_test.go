@@ -13,6 +13,7 @@ import (
 	"github.com/ymz-ncnk/go-serialization-benchmarks/projects/benc"
 	"github.com/ymz-ncnk/go-serialization-benchmarks/projects/gob"
 	"github.com/ymz-ncnk/go-serialization-benchmarks/projects/json"
+	"github.com/ymz-ncnk/go-serialization-benchmarks/projects/msgpack"
 	"github.com/ymz-ncnk/go-serialization-benchmarks/projects/mus"
 	"github.com/ymz-ncnk/go-serialization-benchmarks/projects/protobuf_mus"
 	"github.com/ymz-ncnk/go-serialization-benchmarks/projects/vtprotobuf"
@@ -123,6 +124,7 @@ func commonDataSerializers() (
 	serializers []benchser.Serializer[common.Data]) {
 	serializers = []benchser.Serializer[common.Data]{}
 	serializers = append(serializers, json.Serializers...)
+	serializers = append(serializers, msgpack.Serializers...)
 	serializers = append(serializers, gob.Serializers...)
 	serializers = append(serializers, mus.Serializers...)
 	serializers = append(serializers, benc.Serializers...)

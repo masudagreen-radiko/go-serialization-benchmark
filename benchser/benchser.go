@@ -17,9 +17,6 @@ func BenchmarkSerializer[T Data[T]](s Serializer[T], wantFeatures []Feature,
 	l := len(wantFeatures)
 	if l == 0 || (l > 0 && hasFeatures(s, wantFeatures)) {
 		b.Run(string(s.Name()), func(b *testing.B) {
-			if b.N > len(data) {
-				b.Fatal("too little data, make the benchmarks.DataCount constant larger")
-			}
 			b.ResetTimer()
 			doMarshalUnmarshalCheck(s, data, b)
 			b.StopTimer()
@@ -35,8 +32,10 @@ func ReportBSizeMetric[T any](s Serializer[T], d []T, b *testing.B) {
 		bs       []byte
 		dataSize int
 	)
+	dataLen := len(d)
 	for i := 0; i < b.N; i++ {
-		bs, err = s.Marshal(d[i])
+		idx := i % dataLen
+		bs, err = s.Marshal(d[idx])
 		if err != nil {
 			b.Fatal(err)
 		}
@@ -66,8 +65,10 @@ func doMarshalUnmarshalCheck[T Data[T]](s Serializer[T], d []T,
 		bs   []byte
 		data T
 	)
+	dataLen := len(d)
 	for i := 0; i < b.N; i++ {
-		bs, err = s.Marshal(d[i])
+		idx := i % dataLen
+		bs, err = s.Marshal(d[idx])
 		if err != nil {
 			b.Fatal(err)
 		}
@@ -75,7 +76,7 @@ func doMarshalUnmarshalCheck[T Data[T]](s Serializer[T], d []T,
 		if err != nil {
 			b.Fatal(err)
 		}
-		if err := d[i].EqualTo(data); err != nil {
+		if err := d[idx].EqualTo(data); err != nil {
 			b.Fatal(err)
 		}
 	}
